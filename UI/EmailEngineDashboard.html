@@ -1,0 +1,1137 @@
+<!-- Email Engine Dashboard HTML -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Hunna AI Email Engine</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    :root {
+      --primary: #200df2;
+      --primary-dark: #1a0cc8;
+      --background-light: #f6f5f8;
+      --background-dark: #0a0a0f;
+      --card-background: rgba(255, 255, 255, 0.8);
+      --card-dark: rgba(10, 10, 15, 0.7);
+      --border-light: rgba(255, 255, 255, 0.1);
+      --border-dark: rgba(255, 255, 255, 0.05);
+      --text-light: #111022;
+      --text-dark: #f0f0f5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --info: #3b82f6;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background-light);
+      color: var(--text-light);
+      min-height: 100vh;
+    }
+    
+    .dark body {
+      background-color: var(--background-dark);
+      color: var(--text-dark);
+    }
+    
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--primary);
+      border-radius: 3px;
+    }
+    
+    /* Glass effect */
+    .glass {
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--border-light);
+    }
+    
+    .glass-dark {
+      backdrop-filter: blur(12px);
+      background: rgba(10, 10, 15, 0.7);
+      border: 1px solid var(--border-dark);
+    }
+    
+    /* Buttons */
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(32, 13, 242, 0.3);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-light);
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    .btn-success {
+      background-color: var(--success);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-success:hover {
+      background-color: #34d399;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    
+    .btn-warning {
+      background-color: var(--warning);
+      color: #111827;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-warning:hover {
+      background-color: #fbbf24;
+    }
+    
+    .btn-error {
+      background-color: var(--error);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-error:hover {
+      background-color: #f87171;
+    }
+    
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-light);
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 500;
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--card-background);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+    }
+    
+    .card-dark {
+      background: var(--card-dark);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-dark);
+    }
+    
+    .card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 20px rgba(32, 13, 242, 0.1);
+    }
+    
+    /* Status badges */
+    .status-pending {
+      color: #f59e0b;
+      background-color: #fef3c7;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .status-sent {
+      color: #10b981;
+      background-color: #d1fae5;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .status-failed {
+      color: #ef4444;
+      background-color: #fecaca;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .status-draft {
+      color: #8b5cf6;
+      background-color: #e9d8fd;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    /* Priority badges */
+    .priority-low {
+      color: #84cc16;
+      background-color: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    
+    .priority-normal {
+      color: #6366f1;
+      background-color: #e5e7eb;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    
+    .priority-high {
+      color: #ef4444;
+      background-color: #fee2e2;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    
+    /* Tabs */
+    .tab {
+      padding: 12px 24px;
+      border-radius: 12px 12px 0 0;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+      background: transparent;
+    }
+    
+    .tab.active {
+      background: var(--card-background);
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    .tab:hover:not(.active) {
+      color: var(--primary);
+    }
+    
+    /* Input styles */
+    .input-field {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .input-field:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(32, 13, 242, 0.1);
+    }
+    
+    .input-field-dark {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-dark);
+      background: rgba(15, 14, 22, 0.5);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .input-field-dark:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(32, 13, 242, 0.1);
+    }
+    
+    /* Textarea */
+    .textarea-field {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      min-height: 120px;
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .textarea-field:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(32, 13, 242, 0.1);
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    
+    .modal-content {
+      background: var(--card-background);
+      padding: 32px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 500px;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .modal-overlay.active .modal-content {
+      transform: scale(1) translateY(0);
+    }
+    
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fade-in-up {
+      animation: fadeInUp 0.5s ease-out forwards;
+    }
+    
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in-up {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="dark:bg-background-dark">
+  
+  <!-- Navigation Header -->
+  <header class="h-20 border-b border-border-light dark:border-border-dark bg-white dark:bg-background-dark/50 px-6 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+        <span class="material-icons-round text-primary text-lg">email</span>
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">Hunna AI Email Engine</h1>
+        <p class="text-sm text-gray-500 dark:text-gray-400">Intelligent Email Automation</p>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-3">
+      <!-- Theme Toggle -->
+      <button id="themeToggle" class="btn-ghost text-sm px-4 py-2 rounded-full flex items-center gap-2">
+        <span class="material-icons-round" id="sunIcon">wb_sunny</span>
+        <span class="material-icons-round" id="moonIcon">mode_night</span>
+      </button>
+      
+      <!-- User Avatar -->
+      <div class="relative">
+        <img class="w-8 h-8 rounded-full object-cover" 
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1tMB52anstsGcIGwDUXtxDtrrgr0LuBMG7RwjY5TQtYVrL41_hdcOUY1XCNEpO5BheMtOhBClPx_pvM5aV1rb_35h4T1E_jKagoyvGjxkRCGyYg8sA0cRk9n86JHneZH64_lchJE6hBlLmn7z5s0J1wFDuZWm6mgpVovSxW65HE-QZA1WqFQqJCFOE7nffgOSIjKLfevCwAVEYawLKP8o_5mczV0eakSHExcUx9FBYze7Db8CLKB_gKZAwCyXBLLQos19hDiyAPSv"
+             alt="User profile" />
+        <div class="absolute -right-1 -bottom-1 w-3 h-3 rounded-full bg-primary" /></div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <main class="p-6">
+    <!-- Dashboard Metrics Row -->
+    <div id="dashboardMetrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-fade-in-up delay-1">
+      <!-- These will be populated by JS -->
+    </div>
+    
+    <!-- Action Buttons -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8 animate-fade-in-up delay-2">
+      <button onclick="showSection('generation')" class="btn-primary width-full">
+        <span class="material-icons-round mr-2">auto_awesome</span>
+        Generate Email
+      </button>
+      <button onclick="showSection('recipients')" class="btn-secondary width-full">
+        <span class="material-icons-round mr-2">people</span>
+        Recipients
+      </button>
+      <button onclick="showSection('send')" class="btn-success width-full">
+        <span class="material-icons-round mr-2">send</span>
+        Send Emails
+      </button>
+      <button onclick="showSection('analytics')" class="btn-info width-full">
+        <span class="material-icons-round mr-2">bar_chart</span>
+        Analytics
+      </button>
+    </div>
+    
+    <!-- Section Content Area -->
+    <div id="sectionContainer" class="mt-8 animate-fade-in-up delay-3">
+      <!-- Sections will be loaded here -->
+    </div>
+    
+  </main>
+  
+  <!-- ========== SECTIONS ========== -->
+  
+  <!-- Email Generation Section -->
+  <div id="generationSection" class="section hidden">
+    <div class="section-header pb-4 mb-6 border-b border-border-light">
+      <h2 class="text-2xl font-bold">AI Email Generation</h2>
+      <p class="text-sm text-gray-500">Generate professional emails using Groq AI</p>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card">
+        <div class="mb-4">
+          <label class="text-sm font-medium mb-2">Email Topic</label>
+          <input type="text" id="emailTopic" class="input-field" placeholder="Enter email topic" required />
+        </div>
+        
+        <div class="mb-4">
+          <label class="text-sm font-medium mb-2">Tone</label>
+          <select id="emailTone" class="input-field">
+            <option value="professional">Professional</option>
+            <option value="formal">Formal</option>
+            <option value="informal">Informal</option>
+            <option value="friendly">Friendly</option>
+            <option value="business">Business</option>
+            <option value="academic">Academic</option>
+          </select>
+        </div>
+        
+        <div class="mb-4">
+          <label class="text-sm font-medium mb-2">Recipient Name</label>
+          <input type="text" id="recipientName" class="input-field" placeholder="Optional: recipient name for personalization" />
+        </div>
+        
+        <div class="mb-6">
+          <label class="text-sm font-medium mb-2">Additional Recipient Info</label>
+          <textarea id="recipientInfo" class="textarea-field" placeholder="Any additional info for personalization..."></textarea>
+        </div>
+        
+        <button onclick="generateEmail()" class="btn-primary w-full">
+          <span class="material-icons-round mr-2">rocket</span>
+          Generate Email
+        </button>
+      </div>
+      
+      <div class="card">
+        <div class="h-64 bg-gradient-to-br from-primary/10 to-primary/20 rounded-xl flex items-center justify-center mb-6">
+          <span class="text-primary text-lg">Generated Email Preview</span>
+        </div>
+        
+        <h3 id="generatedSubject" class="text-xl font-bold text-primary-m dark:text-primary dark:">Subject will appear here</h3>
+        
+        <p id="generatedBody" class="text-sm text-gray-600 dark:text-gray-300 line-clamp-8 mt-4">
+          Body will appear here after generation
+        </p>
+        
+        <div class="mt-6 p-4 bg-gray-50 rounded-xl">
+          <p class="text-xs text-gray-500">The AI will generate a complete email with subject line and body based on your specifications.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Recipients Management Section -->
+  <div id="recipientsSection" class="section hidden">
+    <div class="section-header pb-4 mb-6 border-b border-border-light">
+      <h2 class="text-2xl font-bold">Recipient Management</h2>
+      <p class="text-sm text-gray-500">Manage email recipients and campaigns</p>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card">
+        <div class="mb-4">
+          <label class="text-sm font-medium mb-2">Recipient Name</label>
+          <input type="text" id="newRecipientName" class="input-field" placeholder="John Doe" required />
+        </div>
+        
+        <div class="mb-4">
+          <label class="text-sm font-medium mb-2">Email Address</label>
+          <input type="email" id="newRecipientEmail" class="input-field" placeholder="john.doe@example.com" required />
+        </div>
+        
+        <div class="mb-4">
+          <label class="text-sm font-medium mb-2">Email Subject</label>
+          <input type="text" id="newRecipientSubject" class="input-field" placeholder="Optional subject" />
+        </div>
+        
+        <div class="mb-4">
+          <label class="text-sm font-medium mb-2">Email Message</label>
+          <textarea id="newRecipientMessage" class="textarea-field" rows="3" placeholder="Message content..."></textarea>
+        </div>
+        
+        <button onclick="addRecipient()" class="btn-primary w-full mb-3">
+          <span class="material-icons-round mr-2">add</span>
+          Add Recipient
+        </button>
+        
+        <button onclick="importFromSheet()" class="btn-ghost w-full text-sm">
+          <span class="material-icons-round mr-2">import_contacts</span>
+          Import from Sheet
+        </button>
+      </div>
+      
+      <div class="card">
+        <div class="h-64 bg-gradient-to-br from-gray-100 to-gray-200 rounded-xl flex items-center justify-center mb-6">
+          <span class="text-gray-500 text-sm">Recipients List</span>
+        </div>
+        
+        <div id="recipientsList" class="h-64 overflow-y-auto border rounded-xl">
+          <p class="text-center text-gray-400 py-8">Load recipients to see list</p>
+        </div>
+        
+        <button onclick="loadRecipientsFromSheet()" class="btn-ghost w-full text-xs mt-4">
+          <span class="material-icons-round mr-2">refresh</span>
+          Refresh List
+        </button>
+      </div>
+    </div>
+    
+    <div class="mt-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-3">Recent Recipients</h3>
+      <div id="recentRecipients" class="grid grid-cols-2 gap-3">
+        <!-- Will be populated by JS -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- Send Emails Section -->
+  <div id="sendSection" class="section hidden">
+    <div class="section-header pb-4 mb-6 border-b border-border-light">
+      <h2 class="text-2xl font-bold">Send Emails</h2>
+      <p class="text-sm text-gray-500">Send personalized emails via Gmail</p>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="card">
+        <h3 class="text-sm font-medium text-gray-500 mb-3">Sending Options</h3>
+        
+        <label class="block mb-2">
+          <input type="radio" name="sendOption" value="individual" checked class="radio-item">
+          Individual sends (one by one)
+        </label>
+        
+        <label class="block mb-2">
+          <input type="radio" name="sendOption" value="bulk" class="radio-item">
+          Bulk send (all at once)
+        </label>
+        
+        <label class="block mb-2">
+          <input type="radio" name="sendOption" value="scheduled" class="radio-item">
+          Scheduled sends
+        </label>
+        
+        <p class="text-xs text-gray-400 mt-3">Maximum 100 emails per batch to respect Gmail limits</p>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-sm font-medium text-gray-500 mb-3">Status</h3>
+        
+        <p id="sendStatus" class="text-xs text-gray-400">Ready to send</p>
+        <p id "sendCount" class="text-xs text-gray-400">0 pending</p>
+      </div>
+    </div>
+    
+    <div class="card mt-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-3">Select Recipients</h3>
+      
+      <div id="recipientCheckboxes" class="space-y-2 h-64 overflow-y-auto">
+        <!-- Checkboxes will be populated by JS -->
+      </div>
+      
+      <div class="mt-4 p-4 bg-gray-50 rounded-xl">
+        <p class="text-xs text-gray-500">Total pending: <span id="totalPending">0</span></p>
+      </div>
+    </div>
+    
+    <div class="mt-6">
+      <button onclick="sendSelectedEmails()" class="btn-primary w-full">
+        <span class="material-icons-round mr-2">send</span>
+        Send Selected Emails
+      </button>
+      <button onclick="cancelSend()" class="btn-ghost w-full text-sm mt-2">
+        <span class="material-icons-round mr-2">cancel</span>
+        Cancel
+      </button>
+    </div>
+  </div>
+  
+  <!-- Analytics Dashboard Section -->
+  <div id="analyticsSection" class="section hidden">
+    <div class="section-header pb-4 mb-6 border-b border-border-light">
+      <h2 class="text-2xl font-bold">Email Analytics</h2>
+      <p class="text-sm text-gray-500">Email sending analytics and statistics</p>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card">
+        <h3 class="text-sm font-medium text-gray-500 mb-3">Total Emails</h3>
+        <p id="analyticsTotal" class="text-3xl font-bold text-primary">0</p>
+        <p class="text-xs text-gray-400">Total emails sent/received</p>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-sm font-medium text-gray-500 mb-3">Sent Emails</h3>
+        <p id="analyticsSent" class="text-3xl font-bold text-success">0</p>
+        <p class="text-xs text-gray-400">Successfully delivered</p>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-sm font-medium text-gray-500 mb-3">Pending</h3>
+        <p id="analyticsPending" class="text-3xl font-bold text-warning">0</p>
+        <p class="text-xs text-gray-400">Awaiting send</p>
+      </div>
+      
+      <div class="card">
+        <h3 class="text-sm font-medium text-gray-500 mb-3">Failed</h3>
+        <p id="analyticsFailed" class="text-3xl font-bold text-error">0</p>
+        <p class="text-xs text-gray-400">Failed to send</p>
+      </div>
+    </div>
+    
+    <div class="mt-6">
+      <h3 class="text-sm font-medium text-gray-500 mb-3">Status Distribution</h3>
+      <div id="statusDistribution" class="grid grid-cols-3 gap-2">
+        <!-- Will be populated by JS -->
+      </div>
+    </div>
+    
+    <div class="mt-8">
+      <h3 class="text-sm font-medium text-gray-500 mb-3">Recent Activity</h3>
+      <div id="recentActivity" class="space-y-2 max-h-80 overflow-y-auto">
+        <!-- Will be populated by JS -->
+      </div>
+    </div>
+  </div>
+  
+  <!-- ========== MODALS ========== -->
+  
+  <!-- Email Preview Modal -->
+  <div id="emailPreviewModal" class="modal-overlay" onclick="this.parentNode.remove()">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-6">
+        <h3 id="modalTitle" class="text-xl font-bold">Email Preview</h3>
+        <button onclick="document.getElementById('emailPreviewModal').parentNode.remove()" class="text-gray-400 hover:text-gray-600">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+      
+      <div class="mb-4">
+        <p id="modalSubject" class="text-lg font-medium"></p>
+        <p id="modalRecipient" class="text-sm text-gray-500"></p>
+      </div>
+      
+      <p id="modalBody" class="text-sm leading-relaxed whitespace-pre-wrap"></p>
+      
+      <div class="mt-6 pt-6 border-t border-border-light">
+        <button onclick="sendPreviewedEmail()" class="btn-primary flex items-center gap-2">
+          <span class="material-icons-round">send</span>
+          Send This Email
+        </button>
+        <button onclick="document.getElementById('emailPreviewModal').parentNode.remove()" class="btn-ghost ml-4">
+          <span class="material-icons-round">close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ========== FOOTER ========== -->
+  <footer class="mt-8 pt-6 border-t border-border-light text-xs text-gray-500 dark:text-gray-400">
+    <div class="container mx-auto px-6">
+      <p>Hunna AI Email Engine • Powered by Groq AI • Google Apps Script</p>
+      <p class="mt-2">Version 2.0.0 • Secure • Private • Local</p>
+    </div>
+  </footer>
+  
+  <script>
+    // ========== STATE ==========
+    let currentEmail = null;
+    let recipients = [];
+    let isDarkMode = false;
+    
+    // ========== INITIALIZATION ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      // Check for saved theme preference
+      const savedTheme = localStorage.getItem('hunnaTheme');
+      if (savedTheme) {
+        document.body.classList.add('dark');
+        isDarkMode = true;
+        updateThemeIcons();
+      }
+      
+      // Initialize dashboard
+      loadDashboardMetrics();
+      loadRecipients();
+      loadStatusDistribution();
+      loadRecentActivity();
+      
+      // Set up tab switching
+      setupTabSwitching();
+    });
+    
+    // ========== THEME TOGGLER ==========
+    function updateThemeIcons() {
+      if (isDarkMode) {
+        document.getElementById('sunIcon').style.display = 'none';
+        document.getElementById('moonIcon').style.display = 'block';
+      } else {
+        document.getElementById('sunIcon').style.display = 'block';
+        document.getElementById('moonIcon').style.display = 'none';
+      }
+    }
+    
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      document.body.classList.toggle('dark', isDarkMode);
+      localStorage.setItem('hunnaTheme', isDarkMode ? 'dark' : 'light');
+      updateThemeIcons();
+    }
+    
+    document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+    
+    // ========== TAB SWITCHING ==========
+    function setupTabSwitching() {
+      const tabs = document.querySelectorAll('.tab');
+      const sectionPanes = document.querySelectorAll('.section');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          tabs.forEach(t => t.classList.remove('active'));
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          // Hide all sections
+          sectionPanes.forEach(section => section.classList.add('hidden'));
+          
+          // Show matching section
+          const targetId = this.getAttribute('data-target');
+          if (targetId) {
+            document.getElementById(targetId + 'Section').classList.remove('hidden');
+          }
+        });
+      });
+    }
+    
+    // ========== DASHBOARD METRICS ==========
+    async function loadDashboardMetrics() {
+      try {
+        const response = await fetch('googleusercontent://dashboard-metrics');
+        if (response.ok) {
+          const data = await response.json();
+          updateDashboard(data);
+        }
+      } catch (error) {
+        // Fallback to demo data
+        updateDashboard({
+          total: 156,
+          sent: 123,
+          pending: 24,
+          failed: 9
+        });
+      }
+    }
+    
+    function updateDashboard(metrics) {
+      document.getElementById('analyticsTotal').textContent = metrics.total;
+      document.getElementById('analyticsSent').textContent = metrics.sent;
+      document.getElementById('analyticsPending').textContent = metrics.pending;
+      document.getElementById('analyticsFailed').textContent = metrics.failed;
+      
+      // Update pending count in send section
+      document.getElementById('totalPending').textContent = metrics.pending;
+    }
+    
+    // ========== RECIPIENTS ==========
+    function loadRecipients() {
+      // In a real implementation, this would fetch from Google Sheets
+      // For now, use demo data
+      recipients = [
+        { name: 'John Doe', email: 'john@example.com', subject: 'Q3 Update', sent: true },
+        { name: 'Jane Smith', email: 'jane@example.com', subject: 'Meeting', sent: false },
+        { name: 'Bob Wilson', email: 'bob@example.com', subject: 'Project', sent: true },
+        { name: 'Alice Brown', email: 'alice@example.com', subject: 'Newsletter', sent: false }
+      ];
+      
+      renderRecipientsList();
+      renderRecentRecipients();
+      updateSendCount();
+    }
+    
+    function renderRecipientsList() {
+      const listHtml = recipients.map((rec, i) => `
+        <div class="flex items-center justify-between py-2 border-b border-border-light last:border-0">
+          <span class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full ${rec.sent ? 'bg-success' : 'bg-warning'}"></span>
+            ${rec.name} (${rec.email})
+          </span>
+          <span class="text-xs ${rec.sent ? 'status-sent' : 'status-pending'}">
+            ${rec.sent ? 'Sent' : 'Pending'}
+          </span>
+        </div>
+      `).join('');
+      
+      document.getElementById('recipientsList').innerHTML = listHtml || '<p class="text-center text-gray-400 py-8">No recipients yet</p>';
+    }
+    
+    function renderRecentRecipients() {
+      const listHtml = recipients.slice(0, 4).map(rec => `
+        <div class="flex items-center gap-3 px-2 py-1 rounded-hover:bg-primary/10 cursor-pointer" onclick="selectRecipient('${rec.email}')">
+          <img class="w-8 h-8 rounded-full object-cover" 
+               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWd9C1ii6aQ-gLhHlD1GNz9hLka-sKcrLKMZFwpvuHd1I2WDr2xY7WXmqQW5M_GEih7fniJUS7aZHcZhP2Lvo9IeREvy9FQevidbEBPICVUNHTZrLyUjKffo4XKnpAnrkPQlCV6r6wDphqs73cLi_CxUjCeVm_Slj_n5dU1o_7LMjP_sSPnWh1n17A_9YU88vQpX75ZJzl0KAJY89h14jv9x5xrFKmzyLfJIw0VdzvpiC4hUah26R2x2CfNmPMBhtBeiRlGWqjgTBV"
+               alt="${rec.name}" />
+          <span class="font-medium">${rec.name}</span>
+          <span class="text-xs text-gray-400">${rec.email}</span>
+        </div>
+      `).join('');
+      
+      document.getElementById('recentRecipients').innerHTML = listHtml;
+    }
+    
+    function updateSendCount() {
+      const pending = recipients.filter(r => !r.sent).length;
+      document.getElementById('totalPending').textContent = pending;
+    }
+    
+    function selectRecipient(email) {
+      // Pre-fill generation form with recipient info
+      document.getElementById('recipientName').value = email.split('@')[0].replace('.', ' ').replace('_', ' ');
+    }
+    
+    // ========== EMAIL GENERATION ==========
+    function generateEmail() {
+      const topic = document.getElementById('emailTopic').value.trim();
+      const tone = document.getElementById('emailTone').value;
+      const recipientName = document.getElementById('recipientName').value.trim() || undefined;
+      const recipientInfo = document.getElementById('recipientInfo').value.trim() || undefined;
+      
+      if (!topic) {
+        alert('Please enter an email topic');
+        return;
+      }
+      
+      // Show loading state
+      const btn = event.target;
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<span class="material-icons-round">refresh</span> Generating...';
+      btn.disabled = true;
+      
+      // Simulate AI generation (in real impl, would call Apps Script endpoint)
+      setTimeout(() => {
+        const sampleBodies = {
+          professional: `Dear ${recipientName || 'Valued Partner'},\n\nI hope this email finds you well. I'm writing to discuss the recent developments in our quarterly performance and outline the key objectives for the upcoming period.\n\nBest regards`,
+          formal: `Dear Sir/Madam,\n\nPlease accept this correspondence regarding the matters outlined below. We wish to bring to your attention the significant progress achieved during the current quarter and our strategic direction forward.\n\nSincerely`,
+          informal: `Hey ${recipientName || 'there'}!\n\nJust wanted to share some quick updates about what we've been working on. Can't wait to hear your thoughts!\n\nCatch you later`,
+          friendly: `Hi ${recipientName || 'Friend'},\n\nHope you're having a great week! I wanted to share some exciting news and updates with you. Let me know how you're doing!\n\nTalk soon`,
+          business: `Dear ${recipientName || 'Contact'},\n\nI'm reaching out regarding potential collaboration opportunities between our organizations. After reviewing your recent work, we believe there's significant synergy that we could explore together.\n\nBest regards`,
+          academic: `Dear ${recipientName || 'Colleague'},\n\nThis correspondence pertains to our ongoing research initiatives and the recent findings from our latest study. We would value your insights on the methodology and results presented herein.\n\nRespectfully`
+        };
+        
+        const toneKey = tone || 'professional';
+        const bodyTemplate = sampleBodies[toneKey] || sampleBodies.professional;
+        
+        // Generate subject based on topic
+        const subject = topic.substring(0, 50) + (topic.length > 50 ? '...' : '');
+        
+        // Display generated email
+        document.getElementById('generatedSubject').textContent = subject;
+        document.getElementById('generatedBody').innerHTML = `
+          <p>${bodyTemplate.replace(/\n/g, '<br/>')}</p>
+        `;
+        
+        // Store current email for preview
+        currentEmail = {
+          subject,
+          body: bodyTemplate,
+          recipient: recipientName || ''
+        };
+        
+        // Show modal
+        showEmailPreview();
+        
+        // Reset button
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+      }, 1500);
+    }
+    
+    function showEmailPreview() {
+      document.getElementById('modalSubject').textContent = currentEmail.subject;
+      document.getElementById('modalRecipient').textContent = `To: ${currentEmail.recipient}`;
+      document.getElementById('modalBody').innerHTML = currentEmail.body.replace(/\n/g, '<br/>');
+      document.getElementById('emailPreviewModal').style.display = 'flex';
+    }
+    
+    function closeEmailPreview() {
+      document.getElementById('emailPreviewModal').parentNode.remove();
+    }
+    
+    function sendPreviewedEmail() {
+      // In real implementation, would send via Gmail API
+      alert('Email would be sent via Gmail API');
+      document.getElementById('emailPreviewModal').parentNode.remove();
+      loadDashboardMetrics();
+    }
+    
+    // Close modal on overlay click
+    document.getElementById('emailPreviewModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeEmailPreview();
+      }
+    });
+    
+    // ========== RECIPIENT MANAGEMENT ==========
+    function addRecipient() {
+      const name = document.getElementById('newRecipientName').value.trim();
+      const email = document.getElementById('newRecipientEmail').value.trim();
+      const subject = document.getElementById('newRecipientSubject').value.trim() || 'No Subject';
+      const message = document.getElementById('newRecipientMessage').value.trim();
+      
+      if (!name || !email) {
+        alert('Please fill in name and email address');
+        return;
+      }
+      
+      // Add to recipients array
+      recipients.push({
+        name,
+        email,
+        subject,
+        message,
+        sent: false
+      });
+      
+      // Refresh lists
+      renderRecipientsList();
+      renderRecentRecipients();
+      updateSendCount();
+      
+      // Clear form
+      document.getElementById('newRecipientName').value = '';
+      document.getElementById('newRecipientEmail').value = '';
+      document.getElementById('newRecipientSubject').value = '';
+      document.getElementById('newRecipientMessage').value = '';
+      
+      alert('Recipient added successfully!');
+    }
+    
+    function importFromSheet() {
+      // In real implementation, would fetch from Google Sheets
+      alert('Import functionality would connect to Google Sheets API');
+    }
+    
+    function loadRecipientsFromSheet() {
+      // In real implementation, would fetch from Google Sheets
+      alert('Loading recipients from Google Sheets...');
+      loadRecipients();
+    }
+    
+    // ========== SEND EMAILS ==========
+    function sendSelectedEmails() {
+      const sendOption = document.querySelector('input[name="sendOption"]:checked').value;
+      const pendingCount = recipients.filter(r => !r.sent).length;
+      
+      if (pendingCount === 0) {
+        alert('No pending emails to send');
+        return;
+      }
+      
+      if (sendOption === 'bulk') {
+        if (!confirm(`Send ${pendingCount} emails to all pending recipients?`)) {
+          return;
+        }
+      }
+      
+      // Show status
+      const statusDiv = document.getElementById('sendStatus');
+      statusDiv.textContent = 'Sending emails...';
+      
+      // Simulate sending
+      setTimeout(() => {
+        // Mark all as sent
+        recipients.forEach(r => r.sent = true);
+        
+        // Update UI
+        renderRecipientsList();
+        renderRecentRecipients();
+        updateSendCount();
+        loadDashboardMetrics();
+        
+        statusDiv.textContent = 'All emails sent successfully!';
+        
+        // Reset after delay
+        setTimeout(() => {
+          statusDiv.textContent = 'Ready to send';
+        }, 3000);
+      }, 2000);
+    }
+    
+    function cancelSend() {
+      document.getElementById('sendStatus').textContent = 'Ready to send';
+    }
+    
+    // ========== ANALYTICS ==========
+    function loadStatusDistribution() {
+      const statusCounts = { sent: 0, pending: 0, failed: 0 };
+      
+      recipients.forEach(rec => {
+        if (rec.sent) statusCounts.sent++;
+        else statusCounts.pending++;
+      });
+      
+      const total = recipients.length;
+      const sentPct = Math.round((statusCounts.sent / total) * 100);
+      const pendingPct = Math.round((statusCounts.pending / total) * 100);
+      
+      const distHtml = `
+        <div class="bg-primary/10 text-primary p-3 rounded-xl">
+          <div class="text-xs font-bold text-primary">${statusCounts.sent} Sent</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-primary h-2 rounded-full" style="width: ${sentPct}%"></div>
+          </div>
+        </div>
+        <div class="bg-warning/10 text-warning p-3 rounded-xl">
+          <div class="text-xs font-bold text-warning">${statusCounts.pending} Pending</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-warning h-2 rounded-full" style="width: ${pendingPct}%"></div>
+          </div>
+        </div>
+        <div class="bg-error/10 text-error p-3 rounded-xl">
+          <div class="text-xs font-bold text-error">${statusCounts.failed} Failed</div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+            <div class="bg-error h-2 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('statusDistribution').innerHTML = distHtml;
+    }
+    
+    function loadRecentActivity() {
+      const activities = [
+        { time: '2 min ago', action: 'Email sent to john@example.com', status: 'success' },
+        { time: '15 min ago', action: 'Email drafted for jane@example.com', status: 'info' },
+        { time: '1 hour ago', action: 'Recipient added: bob@example.com', status: 'success' },
+        { time: '2 hours ago', action: 'Email campaign paused', status: 'warning' }
+      ];
+      
+      const activityHtml = activities.map(activity => `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+            <span class="material-icons-round text-primary text-sm">mail</span>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium">${activity.action}</p>
+            <p class="text-xs text-gray-400">${activity.time}</p>
+          </div>
+          <span class="text-xs ${activity.status === 'success' ? 'status-sent' : activity.status === 'info' ? 'text-primary' : 'status-pending'}">
+            ${activity.status}
+          </span>
+        </div>
+      `).join('');
+      
+      document.getElementById('recentActivity').innerHTML = activityHtml;
+    }
+  </script>
+</body>
+</html>

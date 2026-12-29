@@ -1,0 +1,115 @@
+// JavaScript utility functions for Email Engine
+document.addEventListener('DOMContentLoaded', function() {
+  
+  // Initialize tooltips
+  function initTooltips() {
+    const tooltips = document.querySelectorAll('[data-tooltip]');
+    tooltips.forEach(tooltip => {
+      const message = tooltip.getAttribute('data-tooltip');
+      tooltip.addEventListener('mouseenter', function() {
+        const tooltipDiv = document.createElement('div');
+        tooltipDiv.className = 'tooltip custom';
+        tooltipDiv.textContent = message;
+        tooltipDiv.style.cssText = `
+          position: absolute;
+          bottom: 100%;
+          left: 50%;
+          transform: translateX(-50%) translateY(8px);
+          background: var(--text-light);
+          color: white;
+          padding: 4px 8px;
+          border-radius: 4px;
+          font-size: 12px;
+          white-space: nowrap;
+          z-index: 1000;
+          opacity: 0;
+          transition: opacity 0.2s;
+        `;
+        tooltip.appendChild(tooltipDiv);
+        
+        tooltip.addEventListener('mouseleave', function() {
+          const tooltipDiv = tooltip.querySelector('.custom');
+          if (tooltipDiv) {
+            tooltipDiv.remove();
+          }
+        });
+        
+        setTimeout(() => {
+          tooltipDiv.style.opacity = '1';
+        }, 10);
+      });
+    });
+    
+    // Initialize modals
+    function initModals() {
+      const modals = document.querySelectorAll('.modal-overlay');
+      modals.forEach(modal => {
+        const closeBtn = modal.querySelector('.close-modal');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function() {
+            modal.parentNode.remove();
+          });
+        }
+        
+        modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+            modal.parentNode.remove();
+          }
+        });
+      });
+    }
+    
+    // Initialize progress bars
+    function initProgressBars() {
+      const progressBars = document.querySelectorAll('.progress-bar');
+      progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+          bar.style.width = width;
+        }, 100);
+      });
+    }
+    
+    // Initialize counters
+    function initCounters() {
+      const counters = document.querySelectorAll('.counter');
+      counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const duration = 1500;
+        const startTime = Date.now();
+        
+        function updateCounter() {
+          const elapsed = Date.now() - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(target * easeOut);
+          
+          counter.textContent = current;
+          
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          }
+        }
+        
+        updateCounter();
+      });
+    }
+    
+    // Initialize dark mode
+    function initDarkMode() {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (prefersDark && !localStorage.getItem('theme')) {
+        document.body.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    }
+    
+    // Run all initializations
+    initTooltips();
+    initModals();
+    initProgressBars();
+    initCounters();
+    initDarkMode();
+    
+  });
